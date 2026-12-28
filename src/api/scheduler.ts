@@ -9,7 +9,7 @@ import {
   TYPING_STEP,
   WORD_STATUSES,
 } from "./constants";
-import type { Exercise, TrainingMode, Word, WordStatus } from "./types";
+import type { Exercise, TrainingMode, Word, WordProgress, WordStatus } from "./types";
 import { normalizeAnswer } from "@/utils/answers";
 import { addDays, getDateKey, parseDateKey } from "@/utils/dates";
 import { shuffle } from "@/utils/shuffle";
@@ -20,7 +20,7 @@ const shiftDate = (dateKey: string, days: number) =>
 const compareDates = (first: string | null, second: string | null) =>
   (first ?? "").localeCompare(second ?? "");
 
-export const getExercise = ({ status, reviewStep }: Word): Exercise => {
+export const getExercise = ({ status, reviewStep }: WordProgress): Exercise => {
   if (status === WORD_STATUSES.NEW) return EXERCISES.CHOICE;
 
   return status === WORD_STATUSES.IN_PROGRESS && reviewStep < TYPING_STEP
@@ -28,18 +28,23 @@ export const getExercise = ({ status, reviewStep }: Word): Exercise => {
     : EXERCISES.TYPING;
 };
 
+export const getIsSameProgress = (first: WordProgress, second: WordProgress) =>
+  first.status === second.status && first.reviewStep === second.reviewStep;
+
 export const checkAnswer = (word: Word, answer: string) =>
   getExercise(word) === EXERCISES.CHOICE
     ? answer === word.translation
     : normalizeAnswer(answer) === normalizeAnswer(word.term);
 
 export const getChoiceOptions = (word: Word, words: Word[]) => {
-  const otherTranslations = new Set(words.map(({ translation }) => translation));
-  otherTranslations.delete(word.translation);
+  const otherTranslations = new Map(
+    words.map(({ translation }) => [normalizeAnswer(translation), translation]),
+  );
+  otherTranslations.delete(normalizeAnswer(word.translation));
 
   return shuffle([
     word.translation,
-    ...shuffle([...otherTranslations]).slice(0, CHOICE_OPTIONS_COUNT - 1),
+    ...shuffle([...otherTranslations.values()]).slice(0, CHOICE_OPTIONS_COUNT - 1),
   ]);
 };
 

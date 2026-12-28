@@ -157,6 +157,18 @@ describe("answers", () => {
     expect(getChoiceOptions(word, words).sort()).toEqual(["а", "б", "в"]);
     expect(getChoiceOptions(word, [word])).toEqual(["а"]);
   });
+
+  it("does not offer translations that differ only in case", () => {
+    const word = buildWord({ translation: "великий" });
+    const words = ["великий", "Великий", "малий", "Малий"].map((translation) =>
+      buildWord({ translation }),
+    );
+    const options = getChoiceOptions(word, words);
+
+    expect(options).toHaveLength(2);
+    expect(options).toContain("великий");
+    expect(options).not.toContain("Великий");
+  });
 });
 
 describe("completed words in the daily list", () => {

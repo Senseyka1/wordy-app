@@ -59,7 +59,8 @@ export const TrainingCard = ({
   const onAnswer = (answer: string) => {
     if (isLocked) return;
 
-    mutate({ wordId: word.id, answer });
+    const { id: wordId, status, reviewStep } = word;
+    mutate({ wordId, shownProgress: { status, reviewStep }, answer });
   };
 
   return (

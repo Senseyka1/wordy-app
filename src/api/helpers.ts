@@ -1,8 +1,21 @@
 import { API_ERRORS } from "./constants";
 import type { Collection, Word } from "./types";
+import { isLetter } from "@/utils/letters";
 
 export const runInPromise = <Result>(getResult: () => Result): Promise<Result> =>
   new Promise((resolve) => resolve(getResult()));
+
+export const checkTermHasLetters = (term: Word["term"]) => {
+  if (![...term].some(isLetter)) {
+    throw new Error(API_ERRORS.TERM_WITHOUT_LETTERS);
+  }
+};
+
+export const checkWordExists = (words: Word[], wordId: Word["id"]) => {
+  if (!words.some(({ id }) => id === wordId)) {
+    throw new Error(API_ERRORS.WORD_NOT_FOUND);
+  }
+};
 
 export const checkTermIsUnique = (words: Word[], newTerm: Word["term"]) => {
   if (words.some(({ term }) => term.toLowerCase() === newTerm.toLowerCase())) {

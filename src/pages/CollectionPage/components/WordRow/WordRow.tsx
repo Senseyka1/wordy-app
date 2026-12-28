@@ -1,32 +1,21 @@
 import { IconButton, Text } from "@chakra-ui/react";
-import { useState } from "react";
-import type { ValueOf } from "type-fest";
-import { deleteWord } from "@/api/dictionaryApi";
+import { memo } from "react";
 import type { Word } from "@/api/types";
-import { ConfirmDialog } from "@/components/ConfirmDialog/ConfirmDialog";
-import { useDictionaryMutation } from "@/hooks/useDictionaryMutation";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { renderPartOfSpeech, renderWordStatus } from "@/utils/renders";
-import { EditWordDialog } from "../EditWordDialog/EditWordDialog";
-import { ROW_MODES } from "./constants";
 import { getReviewDate, getReviewMessage } from "./helpers";
 import { renderPencilIcon, renderTrashIcon } from "./renders";
 import styles from "./WordRow.module.scss";
 
 type WordRowProps = {
   word: Word;
+  onEditClick: (wordId: Word["id"]) => void;
+  onDeleteClick: (wordId: Word["id"]) => void;
 };
 
-export const WordRow = ({ word }: WordRowProps) => {
+export const WordRow = memo(({ word, onEditClick, onDeleteClick }: WordRowProps) => {
   const { id, term, translation, partsOfSpeech, status } = word;
-  const [mode, setMode] = useState<ValueOf<typeof ROW_MODES>>(ROW_MODES.VIEW);
   const isDesktop = useIsDesktop();
-  const deletion = useDictionaryMutation({ mutationFn: deleteWord });
-
-  const onClose = () => {
-    setMode(ROW_MODES.VIEW);
-    deletion.reset();
-  };
 
   return (
     <li className={styles.row}>
@@ -47,7 +36,7 @@ export const WordRow = ({ word }: WordRowProps) => {
           variant="ghost"
           color="fg.muted"
           aria-label={`Редагувати слово ${term}`}
-          onClick={() => setMode(ROW_MODES.EDIT)}
+          onClick={() => onEditClick(id)}
         >
           {renderPencilIcon()}
         </IconButton>
@@ -56,22 +45,13 @@ export const WordRow = ({ word }: WordRowProps) => {
           variant="ghost"
           color="var(--color-coral)"
           aria-label={`Видалити слово ${term}`}
-          onClick={() => setMode(ROW_MODES.DELETE)}
+          onClick={() => onDeleteClick(id)}
         >
           {renderTrashIcon()}
         </IconButton>
       </div>
-      <EditWordDialog word={word} isOpen={mode === ROW_MODES.EDIT} onClose={onClose} />
-      <ConfirmDialog
-        isOpen={mode === ROW_MODES.DELETE}
-        title={`Видалити слово «${term}»?`}
-        message="Слово і прогрес за ним зникнуть. Повернути їх не можна."
-        confirmTitle="Видалити слово"
-        isPending={deletion.isPending}
-        isError={deletion.isError}
-        onConfirm={() => deletion.mutate(id)}
-        onClose={onClose}
-      />
     </li>
   );
-};
+});
+
+WordRow.displayName = "WordRow";

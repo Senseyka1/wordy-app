@@ -8,5 +8,8 @@ const MISTAKE_MESSAGES = {
   [WORD_STATUSES.LEARNED]: "Слово повертається у статус «В процесі» і скоро трапиться ще раз.",
 };
 
-export const getMistakeMessage = ({ previousStatus }: AnswerResult) =>
-  MISTAKE_MESSAGES[previousStatus];
+const OUTDATED_MESSAGE =
+  "Прогрес слова вже змінився в іншій вкладці, тому ця відповідь на нього не вплинула.";
+
+export const getMistakeMessage = ({ previousStatus, isProgressSaved }: AnswerResult) =>
+  isProgressSaved ? MISTAKE_MESSAGES[previousStatus] : OUTDATED_MESSAGE;
