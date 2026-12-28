@@ -1,12 +1,11 @@
 import type { Word } from "@/api/types";
+import { isLetter } from "@/utils/letters";
 import { shuffle } from "@/utils/shuffle";
 
 export type LetterTile = {
   id: number;
   letter: string;
 };
-
-const isLetter = (character: string) => /[\p{L}\p{N}]/u.test(character);
 
 export const buildTiles = (term: Word["term"]): LetterTile[] => {
   const letters = [...term].filter(isLetter);

@@ -75,8 +75,11 @@ export type TrainingSession = {
   mode: TrainingMode;
 };
 
+export type WordProgress = Pick<Word, "status" | "reviewStep">;
+
 export type WordAnswer = {
   wordId: Word["id"];
+  shownProgress: WordProgress;
   answer: string;
 };
 
@@ -84,6 +87,7 @@ export type AnswerResult = {
   answer: WordAnswer["answer"];
   exercise: Exercise;
   isCorrect: boolean;
+  isProgressSaved: boolean;
   previousStatus: WordStatus;
   word: Word;
 };

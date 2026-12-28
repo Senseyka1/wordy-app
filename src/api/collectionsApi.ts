@@ -1,6 +1,6 @@
 import { TRAINING_MODES, WORD_STATUSES } from "./constants";
 import { readDatabase, writeDatabase } from "./database";
-import { checkTitleIsUnique, runInPromise } from "./helpers";
+import { checkCollectionExists, checkTitleIsUnique, runInPromise } from "./helpers";
 import { getTrainingWords } from "./scheduler";
 import type {
   Collection,
@@ -65,6 +65,7 @@ export const createCollection = (newCollection: NewCollection): Promise<Collecti
 export const updateCollection = (updatedCollection: Collection): Promise<void> =>
   runInPromise(() => {
     const database = readDatabase();
+    checkCollectionExists(database.collections, updatedCollection.id);
     checkTitleIsUnique(
       database.collections.filter(({ id }) => id !== updatedCollection.id),
       updatedCollection.title,

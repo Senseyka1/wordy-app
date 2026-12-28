@@ -24,6 +24,11 @@ Browser app for learning English words. React 19, TypeScript, React Query, Chakr
 - Next to a component: `helpers.ts`, `constants.ts`, `renders.tsx`, `Name.module.scss`.
 - Import across folders with the `@/` alias.
 
+## React performance
+
+- When advice from the `vercel-react-best-practices` skill conflicts with the rules in `CLAUDE.md` files (for example on `memo`, `useCallback` or `useRef`), follow `CLAUDE.md`.
+- This is a Vite app without a server: ignore the skill's `server-` and Next.js rules.
+
 ## UI
 
 - Interface text is in Ukrainian and addresses the user informally ("ти").

@@ -1,13 +1,20 @@
 import { API_ERRORS, DAILY_GOAL, EXERCISES } from "./constants";
 import { createNewWord } from "./createNewWord";
 import { readDatabase, writeDatabase } from "./database";
-import { checkCollectionExists, checkTermIsUnique, runInPromise } from "./helpers";
+import {
+  checkCollectionExists,
+  checkTermHasLetters,
+  checkTermIsUnique,
+  checkWordExists,
+  runInPromise,
+} from "./helpers";
 import {
   applyAnswer,
   buildDailyWords,
   checkAnswer,
   getChoiceOptions,
   getExercise,
+  getIsSameProgress,
   getNextTrainingWord,
   getTrainingWords,
 } from "./scheduler";
@@ -56,6 +63,7 @@ export const createWord = (newWord: NewWord): Promise<Word> =>
   runInPromise(() => {
     const database = readDatabase();
     checkCollectionExists(database.collections, newWord.collectionId);
+    checkTermHasLetters(newWord.term);
     checkTermIsUnique(database.words, newWord.term);
 
     const word = createNewWord(newWord, new Date());
@@ -67,6 +75,8 @@ export const createWord = (newWord: NewWord): Promise<Word> =>
 export const updateWord = ({ id: wordId, ...wordFields }: WordUpdate): Promise<void> =>
   runInPromise(() => {
     const database = readDatabase();
+    checkWordExists(database.words, wordId);
+    checkTermHasLetters(wordFields.term);
     checkTermIsUnique(
       database.words.filter(({ id }) => id !== wordId),
       wordFields.term,
@@ -122,7 +132,11 @@ export const skipWord = (wordId: Word["id"]): Promise<void> =>
     });
   });
 
-export const submitAnswer = ({ wordId, answer }: WordAnswer): Promise<AnswerResult> =>
+export const submitAnswer = ({
+  wordId,
+  shownProgress,
+  answer,
+}: WordAnswer): Promise<AnswerResult> =>
   runInPromise(() => {
     const database = readDatabase();
     const { words, activity } = database;
@@ -134,7 +148,17 @@ export const submitAnswer = ({ wordId, answer }: WordAnswer): Promise<AnswerResu
       throw new Error(API_ERRORS.WORD_NOT_FOUND);
     }
 
-    const isCorrect = checkAnswer(word, answer);
+    const isCorrect = checkAnswer({ ...word, ...shownProgress }, answer);
+    const result = {
+      answer,
+      exercise: getExercise(shownProgress),
+      isCorrect,
+      previousStatus: word.status,
+    };
+
+    // The word may have been answered in another tab after this exercise was shown
+    if (!getIsSameProgress(word, shownProgress)) return { ...result, isProgressSaved: false, word };
+
     const answeredWord = {
       ...applyAnswer(word, isCorrect, today),
       lastAnsweredAt: now.toISOString(),
@@ -150,11 +174,5 @@ export const submitAnswer = ({ wordId, answer }: WordAnswer): Promise<AnswerResu
         : activity,
     });
 
-    return {
-      answer,
-      exercise: getExercise(word),
-      isCorrect,
-      previousStatus: word.status,
-      word: answeredWord,
-    };
+    return { ...result, isProgressSaved: true, word: answeredWord };
   });
