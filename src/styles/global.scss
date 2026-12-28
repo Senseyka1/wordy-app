@@ -1,0 +1,288 @@
+@use './fonts';
+@use './mixins' as *;
+
+:root {
+	color-scheme: light;
+
+	--color-ink: #171a3d;
+	--color-muted: #565c80;
+	--color-ground: #f5f7fa;
+	--color-subtle: #e9ecf5;
+	--color-surface: #ffffff;
+	--color-popover: var(--color-surface);
+	--color-well: var(--color-ground);
+	--color-surface-solid: var(--color-surface);
+	--color-goal: var(--color-cobalt);
+	--color-backdrop: rgb(0 0 0 / 50%);
+	--color-tile: #ffffff;
+	--color-line: #d3d8e8;
+	--color-control-border: #858bab;
+	--color-cobalt: #4fc87b;
+	--color-marker: #b5e8c8;
+	--color-danger: #b3202c;
+	--color-danger-solid: #b3202c;
+	--color-on-accent: #ffffff;
+	--color-accent-ink: #171a3d;
+	--color-shadow: #171a3d;
+	--color-coral: #e0776d;
+	--color-danger-dark: #8f1722;
+
+	--color-status-new: #9599ad;
+	--color-status-new-ground: #eef0f5;
+	--color-status-in-progress: #f0a93b;
+	--color-status-in-progress-ground: #fff4e0;
+	--color-status-learned: #4fc87b;
+	--color-status-learned-ground: #e0fbe8;
+
+	--color-noun: #2f7df6;
+	--color-verb: #1fae5b;
+	--color-phrasal-verb: #0fb5b5;
+	--color-adjective: #8a5cf6;
+	--color-adverb: #dd3fb0;
+	--color-pronoun: #f0762b;
+	--color-preposition: #e0b400;
+	--color-conjunction: #f0476a;
+	--color-phrase: #86b81a;
+	--color-idiom: #a8734a;
+
+	--font-ui: 'Fixel Display', system-ui, sans-serif;
+
+	--radius-panel: 20px;
+	--radius-control: 12px;
+
+	--surface-filter: none;
+	--surface-shadow: none;
+	--wallpaper: none;
+
+	--badge-ground: var(--color-surface-solid);
+	--badge-tint: 28%;
+	--badge-shadow: none;
+	--badge-radius: 6px;
+	--badge-padding: 8px;
+}
+
+:root.dark {
+	color-scheme: dark;
+
+	--color-ink: #eef0fb;
+	--color-muted: #a9aed0;
+	--color-ground: #11132a;
+	--color-subtle: #282c50;
+	--color-surface: #1b1e3c;
+	--color-tile: #363b63;
+	--color-line: #363b63;
+	--color-control-border: #7c82a8;
+	--color-marker: #24613f;
+	--color-danger: #ff8a91;
+	--color-danger-solid: #c93a45;
+	--color-shadow: #000000;
+
+	--color-status-new: #a6aac4;
+	--color-status-new-ground: #2b2f4f;
+	--color-status-in-progress-ground: #42331c;
+	--color-status-learned-ground: #1d4433;
+}
+
+:root.black {
+	--color-ink: #f2f2f5;
+	--color-muted: #a8a8b3;
+	--color-ground: #000000;
+	--color-subtle: #26262b;
+	--color-surface: #131316;
+	--color-tile: #36363d;
+	--color-line: #36363d;
+	--color-control-border: #7d7d88;
+	--color-marker: #1f5a39;
+	--color-accent-ink: #0b0b0d;
+
+	--color-status-new: #a8a8b3;
+	--color-status-new-ground: #26262b;
+	--color-status-in-progress-ground: #35270f;
+	--color-status-learned-ground: #12351f;
+}
+
+:root.glass {
+	--color-muted: #454b70;
+	--color-ground: #dce8f8;
+	--color-subtle: rgb(23 26 61 / 9%);
+	--color-surface: rgb(255 255 255 / 52%);
+	--color-popover: rgb(255 255 255 / 72%);
+	--color-well: rgb(255 255 255 / 38%);
+	--color-surface-solid: #ffffff;
+	--color-goal: rgb(28 154 80 / 82%);
+	--color-backdrop: rgb(23 26 61 / 28%);
+	--color-tile: rgb(255 255 255 / 85%);
+	--color-line: rgb(23 26 61 / 16%);
+	--color-control-border: #6d7397;
+	--color-cobalt: #1c9a50;
+	--color-marker: #86d9a7;
+	--color-status-new: #585e80;
+	--color-status-in-progress: #8f5600;
+	--color-status-learned: #12713a;
+
+	--badge-ground: transparent;
+	--badge-tint: 20%;
+	--badge-status-background: color-mix(in srgb, currentColor 8%, transparent);
+	--badge-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+	--badge-radius: 999px;
+	--badge-padding: 12px;
+
+	--surface-filter: blur(24px) saturate(170%);
+	--surface-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 1px 0 rgb(255 255 255 / 90%),
+		0 10px 32px rgb(23 26 61 / 10%);
+	--wallpaper:
+		radial-gradient(circle at 12% 8%, #bdf0d2 0, transparent 38%),
+		radial-gradient(circle at 88% 12%, #a8cdff 0, transparent 42%),
+		radial-gradient(circle at 78% 82%, #d9bdfb 0, transparent 44%),
+		radial-gradient(circle at 18% 88%, #ffd3c2 0, transparent 40%);
+}
+
+:root.dark.glass {
+	--color-muted: #c0c5e4;
+	--color-ground: #0c0f2b;
+	--color-subtle: rgb(255 255 255 / 11%);
+	--color-surface: rgb(255 255 255 / 8%);
+	--color-popover: rgb(29 32 66 / 68%);
+	--color-well: rgb(5 7 26 / 32%);
+	--color-surface-solid: #1b1e3c;
+	--color-goal: rgb(44 168 98 / 82%);
+	--color-backdrop: rgb(4 6 22 / 50%);
+	--color-tile: rgb(255 255 255 / 20%);
+	--color-line: rgb(255 255 255 / 17%);
+	--color-control-border: #969cc0;
+	--color-cobalt: #4fc87b;
+	--color-marker: #2c7a50;
+	--color-accent-ink: #0c0f2b;
+	--color-status-new: #c0c5e4;
+	--color-status-in-progress: #f0a93b;
+	--color-status-learned: #4fc87b;
+
+	--surface-filter: blur(24px) saturate(115%);
+	--surface-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 10%), inset 0 1px 0 rgb(255 255 255 / 22%),
+		0 12px 36px rgb(0 0 0 / 28%);
+	--wallpaper:
+		radial-gradient(circle at 10% 6%, #0d5a44 0, transparent 40%),
+		radial-gradient(circle at 90% 14%, #23398f 0, transparent 44%),
+		radial-gradient(circle at 80% 84%, #4a2280 0, transparent 46%),
+		radial-gradient(circle at 16% 90%, #163d6e 0, transparent 42%);
+}
+
+:root.black.glass {
+	--color-muted: #bcbcc7;
+	--color-ground: #000000;
+	--color-popover: rgb(26 26 31 / 70%);
+	--color-well: rgb(0 0 0 / 40%);
+	--color-surface-solid: #131316;
+	--color-backdrop: rgb(0 0 0 / 55%);
+	--color-control-border: #8e8e9a;
+	--color-marker: #256b45;
+	--color-accent-ink: #0b0b0d;
+
+	--wallpaper:
+		radial-gradient(circle at 10% 6%, #07392b 0, transparent 38%),
+		radial-gradient(circle at 90% 14%, #15204d 0, transparent 40%),
+		radial-gradient(circle at 80% 84%, #2b134a 0, transparent 42%),
+		radial-gradient(circle at 16% 90%, #0b2440 0, transparent 38%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root.glass {
+		--color-surface: #ffffff;
+		--color-popover: #ffffff;
+		--surface-filter: none;
+	}
+
+	:root.dark.glass {
+		--color-surface: #1b1e3c;
+		--color-popover: #1b1e3c;
+		--surface-filter: none;
+	}
+
+	:root.black.glass {
+		--color-surface: #131316;
+		--color-popover: #131316;
+	}
+}
+
+html {
+	scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+body {
+	background: var(--color-ground);
+	color: var(--color-ink);
+	font-family: var(--font-ui);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+.glass {
+	background: var(--color-ground);
+
+	body {
+		background: transparent;
+	}
+}
+
+// A separate layer, because iOS ignores background-attachment: fixed
+.glass body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--wallpaper);
+}
+
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	margin-block: 6px;
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	min-height: 40px;
+	border: 3px solid transparent;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--color-control-border) 60%, transparent) padding-box;
+
+	@include hover {
+		background-color: var(--color-cobalt);
+	}
+}
+
+// The page background does not reach under the page scrollbar, which takes its styles from body
+body::-webkit-scrollbar {
+	background-color: var(--color-ground);
+	background-image: var(--wallpaper);
+	background-position: right;
+	background-size: 100vw 100%;
+}
+
+// Chrome ignores the ::-webkit-scrollbar styles above when these are set
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-control-border) transparent;
+	}
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-cobalt);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

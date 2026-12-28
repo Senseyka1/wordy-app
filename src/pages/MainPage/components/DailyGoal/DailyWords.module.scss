@@ -1,0 +1,100 @@
+@use "@/styles/mixins" as *;
+
+.dailyWords {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 18px -7px 24px;
+}
+
+.item {
+  min-width: 0;
+}
+
+.word {
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 5px 9px 6px 10px;
+  background-color: transparent;
+  font-size: 20px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wordGeneral {
+  color: var(--color-muted);
+
+  @include hover {
+    background-color: var(--color-subtle);
+    color: var(--color-ink);
+  }
+}
+
+.wordCompleted {
+  background-image: linear-gradient(var(--color-marker), var(--color-marker));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: highlight 320ms ease-out backwards;
+}
+
+.wordSelected {
+  box-shadow: 0 0 0 2px var(--color-cobalt);
+}
+
+.freeSlot {
+  align-self: flex-end;
+  width: 64px;
+  height: 26px;
+  margin: 0 7px 6px;
+  border-bottom: 2px dashed var(--color-control-border);
+}
+
+.details {
+  min-height: 65px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.detailsPinned {
+  @include until("tablet") {
+    position: sticky;
+    bottom: calc(65px + env(safe-area-inset-bottom));
+    margin-right: -20px;
+    margin-left: -20px;
+    padding: 16px 20px 12px;
+    background: var(--color-surface-solid);
+  }
+}
+
+.translation {
+  margin-right: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--color-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes highlight {
+  from {
+    background-size: 0% 100%;
+  }
+}

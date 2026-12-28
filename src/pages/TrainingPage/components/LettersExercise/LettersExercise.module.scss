@@ -1,0 +1,163 @@
+@use "@/styles/mixins" as *;
+
+.exercise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include from("phone") {
+    gap: 32px;
+  }
+}
+
+.answerBox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  padding: 16px 38px;
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-surface) 60%, var(--color-well));
+
+  @include from("phone") {
+    padding: 20px 48px;
+  }
+}
+
+.hint,
+.answer,
+.answerSizer {
+  grid-area: 1 / 1;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 18px;
+}
+
+.answer,
+.answerSizer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.answerSizer {
+  visibility: hidden;
+}
+
+.answerWord,
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reset {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 6px;
+  color: var(--color-control-border);
+  line-height: 0;
+
+  @include hover {
+    color: var(--color-ink);
+  }
+
+  @include from("phone") {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+.bankLetter,
+.placedLetter {
+  padding: 0;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  line-height: 1;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.bankLetter {
+  width: 48px;
+  height: 48px;
+  border-style: solid;
+  border-width: 2px;
+  font-size: 30px;
+
+  @include from("phone") {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+  }
+}
+
+.bankLetterFree {
+  border-color: transparent;
+  background: var(--color-cobalt) border-box;
+  color: var(--color-on-accent);
+
+  &:enabled {
+    @include hover {
+      background: color-mix(in srgb, var(--color-cobalt), var(--color-ink) 15%) border-box;
+    }
+  }
+}
+
+.bankLetterUsed {
+  border-color: var(--color-subtle);
+  background: color-mix(in srgb, var(--color-subtle) 35%, var(--color-ground));
+  color: var(--color-control-border);
+}
+
+.placedLetter,
+.slot {
+  width: 40px;
+  height: 44px;
+
+  @include from("phone") {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.placedLetter {
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--color-shadow) 16%, transparent);
+  font-size: 24px;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+
+  @include from("phone") {
+    font-size: 28px;
+  }
+}
+
+.placedLetterGeneral {
+  background: var(--color-tile);
+  color: var(--color-ink);
+
+  &:enabled {
+    @include hover {
+      background: var(--color-subtle);
+    }
+  }
+}
+
+.placedLetterCorrect {
+  background: var(--color-cobalt);
+  color: var(--color-on-accent);
+}
+
+.fixedCharacter {
+  align-self: center;
+  font-size: 28px;
+}

@@ -1,0 +1,55 @@
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.days {
+  display: grid;
+  flex-grow: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.count {
+  min-height: 24px;
+  font-weight: 600;
+}
+
+.track {
+  position: relative;
+  flex-grow: 1;
+  width: 24px;
+  min-height: 110px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-subtle);
+}
+
+.bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-cobalt);
+}
+
+.weekdayGeneral {
+  color: var(--color-muted);
+}
+
+.weekdayToday {
+  padding: 0 6px;
+  border-radius: 4px 7px 5px 8px;
+  background: var(--color-marker);
+  font-weight: 600;
+}

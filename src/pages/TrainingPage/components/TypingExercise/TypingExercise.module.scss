@@ -1,0 +1,12 @@
+@use "@/styles/mixins" as *;
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 20px;
+
+  @include from("phone") {
+    gap: 32px;
+  }
+}

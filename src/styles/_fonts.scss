@@ -1,0 +1,16 @@
+$fixel-display-weights: (
+  "Regular": 400,
+  "Medium": 500,
+  "SemiBold": 600,
+  "Bold": 700,
+);
+
+@each $name, $weight in $fixel-display-weights {
+  @font-face {
+    font-family: "Fixel Display";
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("@/assets/fonts/FixelDisplay-#{$name}.woff2") format("woff2");
+  }
+}

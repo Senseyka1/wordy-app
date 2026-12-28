@@ -1,0 +1,27 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+
+.submit {
+  flex-grow: 1;
+}
+
+.keyboard,
+.error {
+  grid-column: 1 / -1;
+}
+
+.error {
+  &:empty {
+    display: none;
+  }
+}

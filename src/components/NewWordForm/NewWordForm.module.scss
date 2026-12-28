@@ -1,0 +1,13 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.status {
+  overflow-wrap: anywhere;
+
+  &:empty {
+    display: none;
+  }
+}

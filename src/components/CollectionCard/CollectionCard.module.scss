@@ -1,0 +1,44 @@
+@use "@/styles/mixins" as *;
+
+.card {
+  @include collection-card;
+}
+
+.cover {
+  @include collection-cover;
+}
+
+.content {
+  @include collection-content;
+}
+
+.title {
+  padding-right: 28px;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  text-decoration: none;
+
+  @include hover {
+    @include marker(90%, 42%);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+
+  > * {
+    flex: 1 1 auto;
+  }
+}
+
+.menu {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+}

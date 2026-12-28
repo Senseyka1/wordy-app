@@ -1,0 +1,73 @@
+@use "@/styles/mixins" as *;
+
+.keyboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0 -12px;
+  padding: 8px 6px;
+  border-radius: var(--radius-control);
+  background: var(--color-well);
+  user-select: none;
+
+  @include from("phone") {
+    margin: 0;
+    padding: 10px;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+
+  @include from("phone") {
+    gap: 5px;
+  }
+}
+
+.key {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 52px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  touch-action: manipulation;
+
+  &:active {
+    background: var(--color-marker);
+  }
+}
+
+.keyGeneral {
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+
+  @include hover {
+    background: var(--color-subtle);
+  }
+}
+
+.keyControl {
+  background: var(--color-line);
+
+  @include hover {
+    background: color-mix(in srgb, var(--color-line), var(--color-ink) 10%);
+  }
+}
+
+.keyActive {
+  background: var(--color-marker);
+}
+
+.keySpace {
+  flex-grow: 6;
+  max-width: none;
+}

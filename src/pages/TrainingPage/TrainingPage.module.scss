@@ -1,0 +1,57 @@
+@use "@/styles/mixins" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+  padding: 16px 16px 32px;
+
+  @include from("phone") {
+    gap: 32px;
+    padding: 20px 30px 48px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  margin-right: -8px;
+  padding: 8px;
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  line-height: 0;
+
+  @include hover {
+    color: var(--color-ink);
+  }
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+  width: 100%;
+  max-width: 860px;
+  text-align: center;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}

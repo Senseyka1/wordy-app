@@ -1,0 +1,14 @@
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.error:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

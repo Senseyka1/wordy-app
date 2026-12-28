@@ -1,0 +1,43 @@
+@use "@/styles/mixins" as *;
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+
+  @include from("phone") {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+}
+
+.columns {
+  display: grid;
+  align-items: center;
+  @include word-columns;
+  margin-top: 24px;
+  padding-bottom: 14px;
+  color: var(--color-muted);
+}
+
+.count {
+  margin-left: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--color-subtle);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.actionsTitle {
+  padding-left: 10px;
+}
+
+.listGeneral {
+  margin-top: 12px;
+}
+
+.empty {
+  padding: 8px 0;
+}

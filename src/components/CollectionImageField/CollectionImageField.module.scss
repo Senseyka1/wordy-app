@@ -1,0 +1,38 @@
+.field {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 2px dashed var(--color-cobalt);
+  border-radius: 16px;
+  background: var(--color-status-learned-ground);
+  color: var(--color-cobalt);
+}
+
+.controls {
+  display: grid;
+  flex: 1 1 160px;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error {
+  flex-basis: 100%;
+}

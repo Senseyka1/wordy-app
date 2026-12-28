@@ -1,0 +1,56 @@
+@use "@/styles/mixins" as *;
+
+.options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+
+  @include from("phone") {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.option {
+  padding: 14px 20px;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: var(--radius-control);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  @include from("phone") {
+    padding: 26px 24px;
+    font-size: 22px;
+  }
+}
+
+.optionGeneral {
+  border-color: var(--color-line);
+  @include surface;
+  color: var(--color-ink);
+
+  &:enabled {
+    @include hover {
+      border-color: var(--color-cobalt);
+    }
+  }
+}
+
+.optionCorrect {
+  border-color: var(--color-cobalt);
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+.optionWrong {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  text-decoration: line-through;
+}

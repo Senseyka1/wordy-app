@@ -1,0 +1,38 @@
+@use "@/styles/mixins" as *;
+
+.content {
+  align-items: center;
+  gap: 16px;
+  padding: 32px 20px 24px;
+  text-align: center;
+
+  @include from("phone") {
+    padding: 32px;
+  }
+}
+
+.close {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 14px;
+  color: var(--color-on-accent);
+  line-height: 0;
+  transform: translateX(-50%);
+}
+
+.icon {
+  margin-bottom: 8px;
+  padding: 23px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-coral) 14%, var(--color-surface));
+  line-height: 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-self: stretch;
+  margin-top: 16px;
+}

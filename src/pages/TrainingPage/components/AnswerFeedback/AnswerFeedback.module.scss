@@ -1,0 +1,46 @@
+.feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+}
+
+.text {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.verdict {
+  color: var(--color-danger);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.term {
+  font-size: 24px;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+
+.missing,
+.wrong {
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+.missing {
+  background: var(--color-marker);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wrong {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger);
+  text-decoration: line-through;
+}
+
+.space {
+  padding: 0 5px;
+}
